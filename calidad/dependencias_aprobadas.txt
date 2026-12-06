@@ -1,0 +1,13 @@
+# Biblioteca estándar admitida para el código analizado y paquetes externos aprobados
+csv
+collections
+dataclasses
+datetime
+enum
+io
+pathlib
+re
+src
+typing
+uuid
+pytest

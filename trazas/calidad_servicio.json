@@ -1,0 +1,37 @@
+{
+  "Dependencias aprobadas": {
+    "ok": true,
+    "detalle": "Importaciones aprobadas: 1",
+    "valor": 0
+  },
+  "Pruebas (HU-12)": {
+    "ok": false,
+    "detalle": "no existe tests/test_agenda.py",
+    "valor": 0
+  },
+  "Cobertura": {
+    "ok": false,
+    "detalle": "sin medición porque faltan las pruebas",
+    "valor": null
+  },
+  "Ruff (estilo y errores)": {
+    "ok": false,
+    "detalle": "1 hallazgo(s): B904",
+    "valor": 1
+  },
+  "Bandit (seguridad)": {
+    "ok": true,
+    "detalle": "sin hallazgos",
+    "valor": 0
+  },
+  "Radon (complejidad)": {
+    "ok": true,
+    "detalle": "máximo A (CC=5)",
+    "valor": 5
+  },
+  "Secretos en el código": {
+    "ok": true,
+    "detalle": "0 posible(s) secreto(s)",
+    "valor": 0
+  }
+}

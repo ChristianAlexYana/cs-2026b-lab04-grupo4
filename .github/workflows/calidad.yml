@@ -1,0 +1,35 @@
+name: Compuertas de calidad del Lab 12
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - AGENTS.md
+      - pyproject.toml
+      - .github/workflows/calidad.yml
+      - calidad/**
+      - specs/hu-12/**
+      - src/reservas/**
+      - tests/**
+      - agentes/mcp/**
+
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar herramientas
+        run: python -m pip install pytest pytest-cov ruff bandit radon jsonschema import-linter -r agentes/mcp/requirements.txt
+      - name: Pruebas del proyecto
+        run: python -m pytest -q
+      - name: Contrato MCP del Lab 11
+        run: python -m pytest -q agentes/mcp/pruebas
+      - name: Contratos de arquitectura
+        run: lint-imports
+      - name: Compuertas de la HU-12
+        run: python calidad/verificar.py src.reservas.exportar_agenda
