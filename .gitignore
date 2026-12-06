@@ -2,3 +2,6 @@ __pycache__/
 .venv/
 /.lab11-local/
 /agentes/mcp/borradores/BORRADOR-*.md
+/.coverage
+/trazas/.cov.json
+/trazas/.cov-*/
