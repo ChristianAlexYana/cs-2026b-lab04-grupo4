@@ -65,7 +65,9 @@ def pruebas_y_cobertura(modulo, archivo, pruebas):
         porcentaje = None
         if reporte.is_file():
             datos = json.loads(reporte.read_text(encoding="utf-8"))["files"]
-            archivo_medido = datos.get(archivo.relative_to(RAIZ).as_posix())
+            ruta_archivo = archivo.relative_to(RAIZ).as_posix()
+            ruta_normalizada = {ruta.replace("\\", "/"): datos_ruta for ruta, datos_ruta in datos.items()}
+            archivo_medido = ruta_normalizada.get(ruta_archivo)
             if archivo_medido:
                 porcentaje = archivo_medido["summary"]["percent_covered"]
     lineas = (r.stdout or r.stderr).strip().splitlines()
