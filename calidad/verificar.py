@@ -65,7 +65,7 @@ def pruebas_y_cobertura(modulo, archivo, pruebas):
         porcentaje = None
         if reporte.is_file():
             datos = json.loads(reporte.read_text(encoding="utf-8"))["files"]
-            ruta_archivo = archivo.relative_to(RAIZ).as_posix().replace("\\", "/")
+            ruta_archivo = archivo.relative_to(RAIZ).as_posix()
             ruta_normalizada = {ruta.replace("\\", "/"): datos_ruta for ruta, datos_ruta in datos.items()}
             archivo_medido = ruta_normalizada.get(ruta_archivo)
             if archivo_medido:
