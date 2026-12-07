@@ -1,0 +1,42 @@
+{
+  "Dependencias aprobadas": {
+    "ok": false,
+    "detalle": "no aprobadas: __future__",
+    "valor": 1
+  },
+  "Pruebas (HU-12)": {
+    "ok": false,
+    "detalle": "55 failed in 0.42s",
+    "valor": 1
+  },
+  "Cobertura": {
+    "ok": false,
+    "detalle": "47.4 % (mínimo 85 %)",
+    "valor": 47.36842105263158
+  },
+  "Ruff (estilo y errores)": {
+    "ok": true,
+    "detalle": "0 hallazgo(s): sin hallazgos",
+    "valor": 0
+  },
+  "Bandit (seguridad)": {
+    "ok": true,
+    "detalle": "sin hallazgos",
+    "valor": 0
+  },
+  "Radon (complejidad)": {
+    "ok": true,
+    "detalle": "máximo B (CC=7)",
+    "valor": 7
+  },
+  "Secretos en el código": {
+    "ok": true,
+    "detalle": "0 posible(s) secreto(s)",
+    "valor": 0
+  },
+  "DNI con formato real": {
+    "ok": false,
+    "detalle": "2 literal(es) con formato de DNI real (línea 78, línea 80)",
+    "valor": 2
+  }
+}

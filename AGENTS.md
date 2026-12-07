@@ -9,7 +9,7 @@ Para una historia, lee `spec.md`, `plan.md` y `tasks.md` en `specs/<hu>/`. Traba
 ## Compuertas
 
 - `python -m pytest -q` y `python -m pytest -q agentes/mcp/pruebas` se reportan por separado.
-- `lint-imports` comprueba la arquitectura. `python calidad/verificar.py <modulo> [pruebas]` comprueba dependencias aprobadas, pruebas, cobertura de al menos 85 %, Ruff, Bandit, Radon con máximo B y posibles secretos. Para HU-12 el archivo predeterminado es `tests/test_agenda.py`.
+- `lint-imports` comprueba la arquitectura. `python calidad/verificar.py <modulo> [pruebas]` comprueba dependencias aprobadas, pruebas, cobertura de al menos 85 %, Ruff, Bandit, Radon con máximo B, posibles secretos y DNI con formato real (ocho compuertas). Para HU-12 el archivo predeterminado es `tests/test_agenda.py`.
 - Evita incorporar dependencias sin revisión de `calidad/dependencias_aprobadas.txt`. No uses `shell=True`, `eval`, `exec` ni `pickle`. Los cambios de producción requieren revisión humana.
 - Usa datos sintéticos en el código, las pruebas y los prompts. Usa el formato de DNI de prueba `999#####`. No incluyas secretos ni datos personales reales.
 

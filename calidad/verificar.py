@@ -121,6 +121,23 @@ def secretos(archivo):
     return not coincidencias, f"{len(coincidencias)} posible(s) secreto(s)", len(coincidencias)
 
 
+CODIGO_DNI_REAL = re.compile(r"(?<![0-9])(?!999)[0-9]{8}(?![0-9])")
+
+
+def dni_reales(archivo):
+    """Falla si el módulo trae un literal de 8 dígitos que no sea un DNI sintético (999#####)."""
+    lineas = []
+    for nodo in ast.walk(ast.parse(archivo.read_text(encoding="utf-8"))):
+        if not isinstance(nodo, ast.Constant) or isinstance(nodo.value, bool):
+            continue
+        if isinstance(nodo.value, (str, int)) and CODIGO_DNI_REAL.search(str(nodo.value)):
+            lineas.append(nodo.lineno)
+    if lineas:
+        donde = ", ".join(f"línea {n}" for n in sorted(set(lineas)))
+        return False, f"{len(lineas)} literal(es) con formato de DNI real ({donde})", len(lineas)
+    return True, "0 literal(es) con formato de DNI real", 0
+
+
 def verificar(modulo, archivo, pruebas):
     TRAZAS.mkdir(exist_ok=True)
     ejecucion, cobertura = pruebas_y_cobertura(modulo, archivo, pruebas)
@@ -132,6 +149,7 @@ def verificar(modulo, archivo, pruebas):
         "Bandit (seguridad)": bandit(archivo),
         "Radon (complejidad)": radon(archivo),
         "Secretos en el código": secretos(archivo),
+        "DNI con formato real": dni_reales(archivo),
     }
     print(f"Compuertas de calidad · {modulo}")
     for nombre, (ok, detalle, _) in resultados.items():
