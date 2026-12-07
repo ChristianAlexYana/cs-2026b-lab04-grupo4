@@ -6,7 +6,7 @@
   },
   "Pruebas (HU-12)": {
     "ok": true,
-    "detalle": "55 passed in 0.47s",
+    "detalle": "55 passed in 0.07s",
     "valor": 0
   },
   "Cobertura": {
@@ -32,6 +32,11 @@
   "Secretos en el código": {
     "ok": true,
     "detalle": "0 posible(s) secreto(s)",
+    "valor": 0
+  },
+  "DNI con formato real": {
+    "ok": true,
+    "detalle": "0 literal(es) con formato de DNI real",
     "valor": 0
   }
 }

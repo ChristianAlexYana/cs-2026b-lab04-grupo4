@@ -57,6 +57,7 @@ Vista de despliegue (Python Diagrams) y alternativa descartada (PlantUML):
 - [ADR-004: Stack tecnológico (Django y React)](docs/architecture/adr/004-stack-tecnologico.md)
 - [ADR-010: Sistema agéntico](docs/architecture/adr/010-sistema-agentico.md)
 - [ADR-011: Servidor MCP](docs/architecture/adr/011-servidor-mcp.md)
+- [ADR-012: Uso de IA en el desarrollo](docs/architecture/adr/012-uso-de-ia.md)
 
 ## Documentación
 | Entregable | Archivo |
@@ -339,3 +340,21 @@ Resultados: 36 pruebas de contrato y del auditor en `agentes/mcp/pruebas/` (`pyt
 - Optimizar un catálogo ya compacto rinde poco (−1,7 % de caracteres): la fusión de herramientas ahorraría más, pero cuesta pruebas y evidencia.
 
 Etiqueta de entrega: `v1.1-mcp`.
+
+## Desarrollo asistido por IA (Lab 12)
+
+La HU-12 «exportar la agenda del día de un consultorio» se construyó con asistentes de programación (Copilot, Claude y Codex) siguiendo un flujo con evidencia: contexto (`AGENTS.md`), especificación (`specs/hu-12/`), pruebas en rojo antes del código (T1 a T5, un commit por tarea), compuertas de calidad en CI y revisión del Pull Request por la IA y por una persona. La política está en [ADR-012](docs/architecture/adr/012-uso-de-ia.md); las interacciones, incluidos los errores del asistente, en [`docs/lab12/bitacora-ia.md`](docs/lab12/bitacora-ia.md).
+
+Compuertas aplicadas a un borrador sin revisar (prompt de una línea, sin contexto) y a la versión final, con `python calidad/verificar.py <modulo>`:
+
+| Versión | Compuertas aprobadas | Observación |
+|---|---|---|
+| Borrador v0 | 4/8 | Falla dependencias (`__future__`), pruebas, cobertura (47,4 %) y la compuerta nueva «DNI con formato real» |
+| Borrador v1 | 5/8 | Sin `__future__` sigue con 55 pruebas fallidas y 45,9 % de cobertura |
+| Versión final | 8/8 | 55 pruebas, 96,3 % de cobertura, complejidad A |
+
+Ruff, Bandit y Radon aprobaron el borrador: ninguna compuerta sola detecta todo, y la revisión humana sigue siendo obligatoria. Detalle en [`docs/lab12/comparacion-compuertas.md`](docs/lab12/comparacion-compuertas.md).
+
+Etiqueta de entrega: `v1.2-ia`.
+
+- Resultado parcial de E6 (Sergio): T-A con GitHub Copilot en modo agente tomó 3 min 48 s, con un mensaje y 3/8 compuertas. T-B sin IA se detuvo a los 14 min aproximadamente por la extensión .py5 del módulo. No se obtuvo puntaje. [Datos](calidad/experimento.csv) y [análisis](docs/lab12/experimento.md).

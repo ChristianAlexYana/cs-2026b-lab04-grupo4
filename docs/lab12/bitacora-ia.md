@@ -17,3 +17,15 @@
 | 05/12/2026 | Pedí T3, _celda_segura. Antepuso apóstrofo a prefijos de fórmula, incluidos espacios iniciales y ancho completo. | Aceptada. 16 pasan con -k. No se adelantó a T4. Commit 8f37a9a. |
 | 05/12/2026 | Pedí T4, la exportación. Añadió TurnoAgenda, validación estricta de fecha y reutilizó Cita.esta_activa(). | Aceptada tras revisar el código: sin regla duplicada y sin datos del paciente en los errores. Commit 726c466. |
 | 05/12/2026 | Pedí T5 con un hallazgo: verificar.py daba "sin medición" de cobertura en Windows. Normalizó las rutas del reporte. | Detectado porque la compuerta de cobertura fallaba con 55 pruebas pasando; lo confirmé viendo que el reporte JSON usa "\". Aceptada: el umbral de 85 % no cambió. Commit ba21ffa. |
+
+
+## Sergio · Bloque E5 a E8
+
+| Fecha | Consulta y respuesta observada | Decisión y comprobación |
+|---|---|---|
+| 06/12/2026 | Pedí a Claude un borrador de la HU-12 con un prompt de una línea y sin acceso al repositorio. Generó `exportar_agenda_v0` con su propia clase `Cita`, escritura a una ruta, DNI completo en el CSV y dos DNI de formato real en el ejemplo. | No se usa; queda como evidencia en `borrador_ia/`. Error del asistente: no respeta el contrato ni enmascara el DNI. Lo mostraron las 55 pruebas fallidas y la lectura del código; Ruff, Bandit y Radon lo aprobaron. |
+| 06/12/2026 | Pedí a Claude una compuerta nueva. Propuso «DNI con formato real»: recorre el árbol del módulo y falla con literales de 8 dígitos que no empiecen con 999. | Aceptada con cinco pruebas en `tests/test_compuerta_dni.py`. Comprobé que marca las líneas del borrador (dos literales) y que la versión final da 0. |
+| 06/12/2026 | Al correr el borrador, la compuerta de dependencias rechazó `from __future__`, que es de la biblioteca estándar. Armé v1 quitando esa línea. | Se dejó como límite conocido de la compuerta, sin cambiar la lista de aprobadas. v1 sube a 5/8 y las 55 pruebas siguen fallando. |
+| 06/12/2026 | Pedí a Claude el borrador de ADR-012 y de la sección del README. Propuso la política de esta Pull Request. | Contrasté cada regla con la guía y con el repo (compuertas, pie `Asistencia-IA`, lista de dependencias). Las cifras del README salen de `trazas/`. Pendiente de la revisión humana de Christian en la PR. |
+
+En E6 pedí a GitHub Copilot en modo agente la función para contar turnos por estado y sus pruebas. Envié un mensaje. El primer intento aprobó 3/8 compuertas y mi comprensión del código fue parcial.
