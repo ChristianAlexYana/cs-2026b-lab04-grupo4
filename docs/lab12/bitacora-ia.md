@@ -28,3 +28,4 @@
 | 06/12/2026 | Al correr el borrador, la compuerta de dependencias rechazó `from __future__`, que es de la biblioteca estándar. Armé v1 quitando esa línea. | Se dejó como límite conocido de la compuerta, sin cambiar la lista de aprobadas. v1 sube a 5/8 y las 55 pruebas siguen fallando. |
 | 06/12/2026 | Pedí a Claude el borrador de ADR-012 y de la sección del README. Propuso la política de esta Pull Request. | Contrasté cada regla con la guía y con el repo (compuertas, pie `Asistencia-IA`, lista de dependencias). Las cifras del README salen de `trazas/`. Pendiente de la revisión humana de Christian en la PR. |
 
+En E6 pedí a GitHub Copilot en modo agente la función para contar turnos por estado y sus pruebas. Envié un mensaje. El primer intento aprobó 3/8 compuertas y mi comprensión del código fue parcial.
