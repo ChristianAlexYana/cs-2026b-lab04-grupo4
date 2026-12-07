@@ -1,3 +1,5 @@
 tarea,integrante,modo,herramienta,minutos,iteraciones_con_ia,compuertas_aprobadas_primer_intento,defectos_en_revision,comprende_todo_el_codigo
 T-A,Sergio,con IA,GitHub Copilot (modo agente),3.8,1,3/8,Sin defecto funcional identificado,no
 T-B,Sergio,sin IA,ninguna,14,0,sin medición,Extensión .py5 impidió importar el módulo,sin evaluar
+T-A,Christian,sin IA (inconclusa),ninguna,3.2,0,5/7,Módulo vacío; 0 pruebas ejecutadas,sin evaluar
+T-B,Christian,con IA,GitHub Copilot (modo agente),6.25,2,7/7,0 reportados,sí

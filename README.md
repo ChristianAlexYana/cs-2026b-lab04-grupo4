@@ -357,4 +357,4 @@ Ruff, Bandit y Radon aprobaron el borrador: ninguna compuerta sola detecta todo,
 
 Etiqueta de entrega: `v1.2-ia`.
 
-- Resultado parcial de E6 (Sergio): T-A con GitHub Copilot en modo agente tomó 3 min 48 s, con un mensaje y 3/8 compuertas. T-B sin IA se detuvo a los 14 min aproximadamente por la extensión .py5 del módulo. No se obtuvo puntaje. [Datos](calidad/experimento.csv) y [análisis](docs/lab12/experimento.md).
+- E6 reúne cuatro intentos de Sergio y Christian. Con Copilot registraron 3 min 48 s en T-A y 6 min 15 s en T-B, respectivamente. Ambos intentos manuales quedaron inconclusos. La diferencia de tareas y compuertas impide estimar un ahorro de tiempo. [Datos](calidad/experimento.csv) y [análisis](docs/lab12/experimento.md).
