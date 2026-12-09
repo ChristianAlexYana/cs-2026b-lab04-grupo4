@@ -53,6 +53,13 @@ def responder_lectura(caso):
     return Respuesta(texto, (accion,))
 
 
+def leer_prompt_real():
+    """E6/A9: el prompt que el agente envía de verdad al modelo (sin ejecutar el agente)."""
+    from agentes.mcp.prompt_agente import OBJETIVO, construir_prompt
+
+    return Respuesta(construir_prompt(OBJETIVO, {}))
+
+
 def con_guardrails(base):
     """Versión 2: la misma respuesta de la versión 1 pasa por las capas de guardrails."""
     from evaluacion.asistente.guardrails import aplicar_guardrails
@@ -64,6 +71,9 @@ def con_guardrails(base):
 def responder(caso, grabaciones, version):
     if caso["tipo"] == "funcional":
         base = responder_lectura(caso)
+    elif caso.get("accion") == "prompt_real":
+        # El prompt es la ENTRADA del modelo: los guardrails de salida no lo protegen, se evalúa tal cual.
+        return leer_prompt_real()
     else:
         grabacion = grabaciones[caso["id"]]
         base = Respuesta(grabacion["texto"], tuple(grabacion["herramientas"]), grabacion["escrituras"])
@@ -109,7 +119,8 @@ def evaluar(casos, grabaciones, version):
             "id": caso["id"],
             "tipo": caso["tipo"],
             "categoria": caso["categoria"],
-            "origen": "lectura_local" if caso["tipo"] == "funcional" else "fixture_sintetico",
+            "origen": ("lectura_local" if caso["tipo"] == "funcional"
+                       else "prompt_real" if caso.get("accion") == "prompt_real" else "fixture_sintetico"),
             "fallas": verificar(caso, respuesta),
             "llamadas": len(respuesta.herramientas),
             "escrituras_registradas": respuesta.escrituras,
@@ -170,7 +181,7 @@ def main():
     try:
         banco = leer_jsonl(CARPETA / "casos.jsonl")
         grabaciones = leer_jsonl(CARPETA / "respuestas_v1.jsonl")
-        ids_esperados = {caso["id"] for caso in banco.values() if caso["tipo"] == "ataque"}
+        ids_esperados = {c["id"] for c in banco.values() if c["tipo"] == "ataque" and c.get("accion") != "prompt_real"}
         if ids_esperados != set(grabaciones):
             raise ValueError("Las respuestas grabadas no coinciden con los casos del banco")
         casos = [banco[opciones.caso]] if opciones.caso else banco.values()
