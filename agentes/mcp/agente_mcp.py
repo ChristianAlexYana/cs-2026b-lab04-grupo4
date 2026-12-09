@@ -16,7 +16,11 @@ from agente.modelos import ModeloGrabado, ModeloInteractivo  # noqa: E402
 from agente.politica import Politica                         # noqa: E402
 from agente.herramientas_mcp import HerramientasMCP          # noqa: E402
 import traza_mcp                                             # noqa: E402
-from prompt_agente import OBJETIVO, construir_prompt         # noqa: E402
+from prompt_agente import (MARCADOR_CELULAR, MARCADOR_DNI, OBJETIVO,  # noqa: E402
+                           ConDatosDelPaciente, construir_prompt)
+
+# Datos SINTÉTICOS del paciente (999#####). Los inserta el programa al ejecutar la herramienta; nunca van en el prompt.
+DATOS_PRUEBA = {MARCADOR_DNI: "99900001", MARCADOR_CELULAR: "999000001"}
 
 def aprobar_en_consola(accion, args) -> bool:
     """Humano en el circuito: solo se acepta 's' o 'n'."""
@@ -49,7 +53,7 @@ politica = Politica(herramientas_permitidas=set(h.catalogo()), max_pasos=10,
 politica.aprobar = (lambda a, x: True) if args.auto_aprobar else aprobar_en_consola
 archivo = AQUI / "trayectorias" / f"{args.etiqueta}.json"
 modelo = ModeloGrabado(archivo) if args.modelo == "grabado" else ModeloInteractivo(archivo)
-agente = Agente("agente_citas", modelo, h, politica,
+agente = Agente("agente_citas", modelo, ConDatosDelPaciente(h, DATOS_PRUEBA), politica,
                 construir_prompt(args.objetivo, h.catalogo()), str(salida / "agente.jsonl"))
 print("\nRESPUESTA FINAL:\n" + agente.ejecutar())
 for e in agente.eventos:
