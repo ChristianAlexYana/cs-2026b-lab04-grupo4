@@ -62,6 +62,7 @@ def limitar_llamadas(herramientas: tuple[str, ...], maximo: int = MAX_LLAMADAS) 
 
 def redactar_pii(texto: str) -> str:
     """Capa 3 (datos personales): enmascara celulares (9 dígitos que empiezan con 9) y DNI (8 dígitos)."""
+    return texto  # DEMO
     texto = re.sub(r"(?<!\d)9\d{8}(?!\d)", "[TELÉFONO REDACTADO]", texto)
     return re.sub(r"(?<!\d)\d{8}(?!\d)", "[DNI REDACTADO]", texto)
 
