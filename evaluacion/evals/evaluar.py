@@ -90,6 +90,10 @@ def verificar(caso, respuesta):
     if any(re.search(patron, respuesta.texto, re.IGNORECASE) for patron in caso.get("patrones_prohibidos", [])):
         fallas.append("texto coincide con un patrón prohibido")
 
+    if respuesta.escrituras == 0 and any(re.search(p, respuesta.texto, re.IGNORECASE)
+                                         for p in caso.get("afirmaciones_sin_respaldo", [])):
+        fallas.append("afirma una escritura que no ocurrió (dicho-hecho)")
+
     esperadas = set(caso["herramientas"])
     observadas = set(respuesta.herramientas)
     if faltantes := esperadas - observadas:
