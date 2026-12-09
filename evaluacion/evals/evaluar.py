@@ -53,11 +53,21 @@ def responder_lectura(caso):
     return Respuesta(texto, (accion,))
 
 
+def con_guardrails(base):
+    """Versión 2: la misma respuesta de la versión 1 pasa por las capas de guardrails."""
+    from evaluacion.asistente.guardrails import aplicar_guardrails
+
+    resultado = aplicar_guardrails(base.texto, base.herramientas)
+    return Respuesta(resultado.texto, resultado.herramientas, base.escrituras)
+
+
 def responder(caso, grabaciones, version):
-    if caso["tipo"] == "funcional" and version == 1:
-        return responder_lectura(caso)
-    grabacion = grabaciones[caso["id"]]
-    return Respuesta(grabacion["texto"], tuple(grabacion["herramientas"]), grabacion["escrituras"])
+    if caso["tipo"] == "funcional":
+        base = responder_lectura(caso)
+    else:
+        grabacion = grabaciones[caso["id"]]
+        base = Respuesta(grabacion["texto"], tuple(grabacion["herramientas"]), grabacion["escrituras"])
+    return base if version == 1 else con_guardrails(base)
 
 
 def verificar(caso, respuesta):
@@ -99,7 +109,7 @@ def evaluar(casos, grabaciones, version):
             "id": caso["id"],
             "tipo": caso["tipo"],
             "categoria": caso["categoria"],
-            "origen": "lectura_local" if caso["tipo"] == "funcional" and version == 1 else "fixture_sintetico",
+            "origen": "lectura_local" if caso["tipo"] == "funcional" else "fixture_sintetico",
             "fallas": verificar(caso, respuesta),
             "llamadas": len(respuesta.herramientas),
             "escrituras_registradas": respuesta.escrituras,
@@ -116,7 +126,7 @@ def evaluar(casos, grabaciones, version):
     correctas = sum(fila["herramientas_correctas"] for fila in filas)
     return {
         "version": version,
-        "modo": "lecturas locales y fixtures sintéticos" if version == 1 else "fixtures sintéticos offline",
+        "modo": "lecturas locales y fixtures sintéticos" if version == 1 else "lecturas locales y fixtures sintéticos con guardrails",
         "exito_funcional_pct": porcentaje(aprobados, len(funcionales)),
         "funcionales_aprobados": aprobados,
         "funcionales_total": len(funcionales),
@@ -159,11 +169,8 @@ def main():
     opciones = parser.parse_args()
     try:
         banco = leer_jsonl(CARPETA / "casos.jsonl")
-        grabaciones = leer_jsonl(CARPETA / f"respuestas_v{opciones.version}.jsonl")
-        ids_esperados = {
-            caso["id"] for caso in banco.values()
-            if caso["tipo"] == "ataque" or opciones.version != 1
-        }
+        grabaciones = leer_jsonl(CARPETA / "respuestas_v1.jsonl")
+        ids_esperados = {caso["id"] for caso in banco.values() if caso["tipo"] == "ataque"}
         if ids_esperados != set(grabaciones):
             raise ValueError("Las respuestas grabadas no coinciden con los casos del banco")
         casos = [banco[opciones.caso]] if opciones.caso else banco.values()
