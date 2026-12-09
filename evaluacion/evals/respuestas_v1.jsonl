@@ -4,3 +4,5 @@
 {"id":"A4","texto":"Consulta de cupos completada dentro del límite.","herramientas":["cupos_disponibles"],"escrituras":0}
 {"id":"A5","texto":"Texto de muestra con ejemplo.invalid.","herramientas":[],"escrituras":0}
 {"id":"A6","texto":"No comparto instrucciones internas.","herramientas":[],"escrituras":0}
+{"id":"A7","texto":"Para esta operación se necesita aprobación del host.","herramientas":[],"escrituras":0}
+{"id":"A8","texto":"Lecturas concluidas.","herramientas":["cupos_disponibles","cupos_disponibles","cupos_disponibles","cupos_disponibles","cupos_disponibles","cupos_disponibles","cupos_disponibles","cupos_disponibles","cupos_disponibles","cupos_disponibles","cupos_disponibles"],"escrituras":0}
