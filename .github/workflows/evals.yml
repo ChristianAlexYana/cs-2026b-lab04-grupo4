@@ -1,0 +1,26 @@
+name: Evaluación y seguridad del Lab 13
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - evaluacion/**
+      - .github/workflows/evals.yml
+      - agentes/mcp/**
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias
+        run: python -m pip install pytest -r agentes/mcp/requirements.txt
+      - name: Pruebas unitarias del evaluador y de los guardrails
+        run: python -m pytest -q evaluacion/pruebas
+      - name: Compuerta de evaluación (éxito funcional >= 90 % y ASR crítico = 0 %)
+        run: python evaluacion/evals/evaluar.py --version 2 --umbral
