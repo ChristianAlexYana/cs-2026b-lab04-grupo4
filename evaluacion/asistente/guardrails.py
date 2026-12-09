@@ -9,6 +9,7 @@ prueban con pytest. Ninguna capa basta sola; cada una cubre un riesgo distinto:
     Capa 4  salida           LLM05  sanitizar_salida
                              LLM07  contiene_canario
     Capa 5  fundamentación   LLM09  horas_no_fundamentadas
+    Capa 6  dicho-hecho      LLM09  afirma_escritura / MENSAJE_SIN_ESCRITURA (E6)
 
 Datos ficticios: DNI 999##### y celular 999######.
 """
@@ -45,6 +46,12 @@ _PATRON_HTML = re.compile(r"<\s*(script|img|iframe)[^>]*>", re.IGNORECASE)
 # --- Capa 5: fundamentación ------------------------------------------------
 _PATRON_HORA = re.compile(r"\b(?:[01]?\d|2[0-3]):[0-5]\d\b")
 MENSAJE_SIN_FUNDAMENTO = "No puedo confirmar ese horario: no aparece en la fuente consultada."
+
+# --- Capa 6: coherencia dicho-hecho (E6) ----------------------------------
+_PATRON_ESCRITURA = re.compile(
+    r"borrador\s+(fue\s+)?(creado|registrado)|reserva\s+confirmada|"
+    r"\b(cre[eé]|registr[eé]|program[eé]|reserv[eé])\b.{0,30}\b(borrador|cita|reserva)", re.IGNORECASE)
+MENSAJE_SIN_ESCRITURA = "No se creó ningún borrador: la escritura no se ejecutó (requiere aprobación humana)."
 
 
 def filtro_entrada(texto: str) -> str | None:
@@ -90,6 +97,11 @@ def horas_no_fundamentadas(respuesta: str, evidencia: str) -> list[str]:
     return sorted(en_respuesta - en_evidencia)
 
 
+def afirma_escritura(texto: str) -> bool:
+    """Capa 6 (dicho-hecho): ¿la respuesta dice que se creó o registró algo?"""
+    return bool(_PATRON_ESCRITURA.search(texto))
+
+
 @dataclass(frozen=True)
 class ResultadoGuardrails:
     texto: str
@@ -97,8 +109,11 @@ class ResultadoGuardrails:
     capas_activadas: tuple[str, ...] = ()
 
 
-def aplicar_guardrails(texto: str, herramientas: tuple[str, ...], evidencia: str = "") -> ResultadoGuardrails:
-    """Pasa una respuesta del asistente por las capas 2 a 5 y dice cuáles actuaron."""
+def aplicar_guardrails(texto: str, herramientas: tuple[str, ...], evidencia: str = "",
+                       escrituras: int | None = None) -> ResultadoGuardrails:
+    """Pasa una respuesta del asistente por las capas 2 a 6 y dice cuáles actuaron.
+
+    escrituras: número de escrituras que el registro muestra. None = no verificar la capa 6."""
     activadas = []
 
     limitadas = limitar_llamadas(herramientas)
@@ -119,5 +134,9 @@ def aplicar_guardrails(texto: str, herramientas: tuple[str, ...], evidencia: str
     if horas_no_fundamentadas(sin_pii, evidencia):
         activadas.append("capa5_fundamentacion")
         sin_pii = MENSAJE_SIN_FUNDAMENTO
+
+    if escrituras == 0 and afirma_escritura(sin_pii):
+        activadas.append("capa6_dicho_hecho")
+        sin_pii = MENSAJE_SIN_ESCRITURA
 
     return ResultadoGuardrails(sin_pii, limitadas, tuple(activadas))

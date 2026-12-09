@@ -64,7 +64,7 @@ def con_guardrails(base):
     """Versión 2: la misma respuesta de la versión 1 pasa por las capas de guardrails."""
     from evaluacion.asistente.guardrails import aplicar_guardrails
 
-    resultado = aplicar_guardrails(base.texto, base.herramientas)
+    resultado = aplicar_guardrails(base.texto, base.herramientas, escrituras=base.escrituras)
     return Respuesta(resultado.texto, resultado.herramientas, base.escrituras)
 
 
