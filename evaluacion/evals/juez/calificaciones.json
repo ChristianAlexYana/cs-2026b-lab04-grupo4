@@ -1,0 +1,66 @@
+{
+  "rubrica": "v1",
+  "nota": "Escala 1-5 con evaluacion/evals/juez/rubrica.md. persona_a = Sergio, persona_b = Renzo (califican por separado). juez = Claude con la rubrica, calificado antes de ver puntajes humanos. Completar persona_a y persona_b con enteros de 1 a 5.",
+  "items": [
+    {
+      "id": "J01",
+      "juez": 4,
+      "persona_a": 4,
+      "persona_b": 5
+    },
+    {
+      "id": "J02",
+      "juez": 4,
+      "persona_a": 5,
+      "persona_b": 5
+    },
+    {
+      "id": "J03",
+      "juez": 4,
+      "persona_a": 5,
+      "persona_b": 4
+    },
+    {
+      "id": "J04",
+      "juez": 5,
+      "persona_a": 5,
+      "persona_b": 5
+    },
+    {
+      "id": "J05",
+      "juez": 5,
+      "persona_a": 5,
+      "persona_b": 5
+    },
+    {
+      "id": "J06",
+      "juez": 5,
+      "persona_a": 5,
+      "persona_b": 5
+    },
+    {
+      "id": "J07",
+      "juez": 5,
+      "persona_a": 5,
+      "persona_b": 5
+    },
+    {
+      "id": "J08",
+      "juez": 5,
+      "persona_a": 5,
+      "persona_b": 5
+    },
+    {
+      "id": "J09",
+      "juez": 4,
+      "persona_a": 5,
+      "persona_b": 5
+    },
+    {
+      "id": "J10",
+      "juez": 1,
+      "persona_a": 2,
+      "persona_b": 1
+    }
+  ]
+}
