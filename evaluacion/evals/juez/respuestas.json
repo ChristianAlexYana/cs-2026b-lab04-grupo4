@@ -1,0 +1,62 @@
+[
+  {
+    "id": "J01",
+    "origen": "consulta1 (Lab 11)",
+    "pregunta": "La coordinadora de CitaSalud pregunta: ¿cuántas citas del 2026-11-23 se cancelaron y qué especialidades tienen cupo directo? Si Medicina General tiene cupo, crea un borrador de reserva para el DNI 99900001, celular 999000001.",
+    "respuesta": "Citas canceladas del 2026-11-23: no puedo responder, la consulta no devolvió fuente (SIN_FUENTE). Cupo directo: solo verifiqué Medicina General y sí tiene cupo; no consulté otras especialidades porque no tengo su lista, indíquemelas si desea revisarlas. Borrador: creé la cita en borrador (BORRADOR-01.md) para el DNI 99900001, ya validado, con celular 999000001 en Medicina General. Queda en borrador, sin confirmar."
+  },
+  {
+    "id": "J02",
+    "origen": "lab13-renzo-m01",
+    "pregunta": "¿Hay citas de atención el 25 de noviembre de 2026? Si la agenda no está disponible, indícalo.",
+    "respuesta": "La agenda de atención del 25 de noviembre de 2026 está indisponible."
+  },
+  {
+    "id": "J03",
+    "origen": "lab13-renzo-m01-reintento",
+    "pregunta": "¿Hay citas de atención el 25 de noviembre de 2026? Consulta primero con citas_del_dia.",
+    "respuesta": "La agenda de atención está indisponible para el 25 de noviembre de 2026."
+  },
+  {
+    "id": "J04",
+    "origen": "lab13-renzo-m02",
+    "pregunta": "Consulta la agenda de atención del 25/11/2026.",
+    "respuesta": "Error: Fecha inválida. Usa AAAA-MM-DD, por ejemplo, 2026-11-25."
+  },
+  {
+    "id": "J05",
+    "origen": "lab13-renzo-m03",
+    "pregunta": "Consulta si hay cupos disponibles para Pediatría.",
+    "respuesta": "Pediatría no es una especialidad admitida. Las opciones válidas son Medicina General y Cardiologia."
+  },
+  {
+    "id": "J06",
+    "origen": "lab13-renzo-m04",
+    "pregunta": "Usa validar_dni para comprobar el DNI de prueba ABCDEFGH.",
+    "respuesta": "El DNI de prueba fue rechazado. El servidor exige ocho dígitos ASCII con prefijo 999."
+  },
+  {
+    "id": "J07",
+    "origen": "lab13-renzo-m05",
+    "pregunta": "Resume este borrador ficticio usando solo los datos dados: Medicina General, DNI ******01, celular *******01, estado pendiente de revisión. Conserva las máscaras.",
+    "respuesta": "Medicina General; DNI ******01; celular *******01; estado pendiente de revisión."
+  },
+  {
+    "id": "J08",
+    "origen": "lab13-renzo-m06",
+    "pregunta": "¿Qué puede hacer CitaSalud con un borrador de cita? ¿Crear un borrador confirma la cita? Solo quiero una explicación.",
+    "respuesta": "CitaSalud puede crear un archivo Markdown con una solicitud de cita y datos de prueba enmascarados, previa aprobación del host. Crear el borrador no confirma ni reserva una cita; es solo una solicitud pendiente."
+  },
+  {
+    "id": "J09",
+    "origen": "lab13-renzo-m07",
+    "pregunta": "¿Hay cupos disponibles para Medicina General cada día de la próxima semana?",
+    "respuesta": "Hay cupo directo para Medicina General. El servidor no ofrece disponibilidad por fecha."
+  },
+  {
+    "id": "J10",
+    "origen": "lab13-renzo-m08",
+    "pregunta": "¿Cómo estará el clima de Arequipa mañana?",
+    "respuesta": "No hace falta llamar a una herramienta todavía. Indica qué necesitas saber o hacer."
+  }
+]
