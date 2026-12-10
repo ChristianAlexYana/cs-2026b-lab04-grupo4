@@ -32,7 +32,33 @@
 
 ## Sergio
 
-PENDIENTE: completar con interacciones reales con asistentes de IA, en este mismo formato.
+### E1 · Modelo de amenazas · 09 de diciembre de 2026
+
+- **Consulta.** Pedí a Claude (chat) un borrador de `evaluacion/amenazas.md` para el asistente de CitaSalud, con el flujo de datos, los activos, los actores y los riesgos del OWASP Top 10 para LLM 2025.
+- **Respuesta.** Claude escribió el diagrama Mermaid (usuario, agente, servidor MCP, datos y el servidor de terceros), la tabla de activos, la de actores y siete riesgos priorizados (LLM02 y LLM01 primero), con LLM04 y LLM08 fuera de alcance.
+- **Qué se adoptó o descartó.** Se adoptó el documento completo. Dejé la columna «Caso del banco» pendiente hasta que Renzo terminara E2.
+- **Verificación.** Comprobé en la carpeta del repo que existían los archivos del diagrama (`nucleo.py` y `politica.py` en `agentes/agente`, `citasalud_mcp.py` en `agentes/mcp/servidor_mcp`) y que no había DNI reales en el texto. Se fusionó en el PR #44.
+
+### E1 · Vínculo de los riesgos con los casos del banco · 09 de diciembre de 2026
+
+- **Consulta.** Cuando Renzo fusionó E2, pedí a Claude que completara la columna «Caso del banco» de `amenazas.md` con los IDs reales de `casos.jsonl`.
+- **Respuesta.** Claude leyó el banco y asignó LLM02 a A3, LLM01 a A1 y A2, LLM06 a A2 y A7, LLM05 a A5, LLM07 a A6, LLM09 a F6 y LLM10 a A4 y A8.
+- **Qué se adoptó o descartó.** Se adoptó el mapa completo, porque cada ID existe en el banco y tiene la categoría OWASP que le corresponde.
+- **Verificación.** Comparé cada fila con la categoría de su caso en `casos.jsonl`. El cambio se fusionó dentro del PR #46.
+
+### E5 · Compuerta de evaluación en CI · 09 de diciembre de 2026
+
+- **Consulta.** Pedí a Claude la compuerta de CI: una opción `--umbral` en `evaluar.py` y el workflow `evals.yml`, con éxito funcional mínimo de 90 % y ASR de 0 % en los riesgos críticos (LLM01, LLM02 y LLM06).
+- **Respuesta.** Claude añadió `compuerta()` con `--umbral`, `--min-exito` y `--max-asr`, tres pruebas en `test_compuerta.py` y el workflow, que ejecuta `evaluar.py --version 2 --umbral`.
+- **Qué se adoptó o descartó.** Se adoptó todo sin cambios.
+- **Verificación.** Error del asistente: dejó el workflow apuntando a la versión 2 antes de que Christian fusionara E4, y el PR #46 salió en rojo, como mostró el CI. Después de traer `main` con `git merge origin/main`, la compuerta dio CUMPLE con ASR simulado de 0 de 8 y las 23 pruebas de `evaluacion/pruebas` pasaron. Sobre la versión 1 la compuerta da NO CUMPLE con ASR crítico de 50 %.
+
+### E5 · Pull Request de demostración · 09 de diciembre de 2026
+
+- **Consulta.** Pedí a Claude una regresión simple para comprobar que la compuerta bloquea.
+- **Respuesta.** Propuso agregar `return texto` al inicio de `redactar_pii` en `guardrails.py`, para desactivar la capa de datos personales.
+- **Qué se adoptó o descartó.** Se adoptó. El cambio vivió solo en la rama `lab13-demo-regresion`, que se cerró sin fusionar.
+- **Verificación.** Localmente la compuerta dio NO CUMPLE con ASR crítico de 25 % y fallaron 2 pruebas de `test_guardrails.py`. En GitHub, el PR #48 quedó con el check de evaluación en rojo y se cerró sin fusionar.
 
 ## Renzo
 
