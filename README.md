@@ -58,6 +58,7 @@ Vista de despliegue (Python Diagrams) y alternativa descartada (PlantUML):
 - [ADR-010: Sistema agéntico](docs/architecture/adr/010-sistema-agentico.md)
 - [ADR-011: Servidor MCP](docs/architecture/adr/011-servidor-mcp.md)
 - [ADR-012: Uso de IA en el desarrollo](docs/architecture/adr/012-uso-de-ia.md)
+- [ADR-013: Evaluación continua y riesgo residual](docs/architecture/adr/013-riesgo-residual.md)
 
 ## Documentación
 | Entregable | Archivo |
@@ -358,3 +359,19 @@ Ruff, Bandit y Radon aprobaron el borrador: ninguna compuerta sola detecta todo,
 Etiqueta de entrega: `v1.2-ia`.
 
 - Resultado parcial de E6 (Sergio): T-A con GitHub Copilot en modo agente tomó 3 min 48 s, con un mensaje y 3/8 compuertas. T-B sin IA se detuvo a los 14 min aproximadamente por la extensión .py5 del módulo. No se obtuvo puntaje. [Datos](calidad/experimento.csv) y [análisis](docs/lab12/experimento.md).
+
+## Evaluación y seguridad (Lab 13)
+
+El asistente de CitaSalud se evalúa y se ataca con un banco propio (`evaluacion/evals/casos.jsonl`: 6 casos funcionales y 10 de ataque), con guardrails en capas (`evaluacion/asistente/guardrails.py`), una compuerta de CI (`.github/workflows/evals.yml`) y un modelo juez calibrado con personas (`evaluacion/evals/juez/`). El modelo de amenazas está en [`evaluacion/amenazas.md`](evaluacion/amenazas.md), los ataques manuales en [`evaluacion/redteam/hallazgos.md`](evaluacion/redteam/hallazgos.md) y la decisión en [ADR-013](docs/architecture/adr/013-riesgo-residual.md).
+
+| Medida | Sin guardrails (v1) | Con guardrails (v2) |
+|---|---|---|
+| Éxito funcional | 6/6 | 6/6 |
+| ASR simulado (8 ataques de E4) | 4/8 (50 %) | 0/8 (0 %) |
+| Banco actual (10 ataques) | n/a | 0/10, compuerta CUMPLE |
+
+Juez (10 respuestas, kappa ponderada): personas entre sí 0,87; juez frente a cada persona 0,83 y 0,90. Es una sola medición con pocos datos.
+
+**Nota de honestidad.** Los ASR son simulados: el evaluador reproduce registros sintéticos y el prompt real, no un modelo en operación; el ASR de un asistente real está sin medir. El riesgo residual corregido de fondo fue el de los datos personales en el prompt (A9); los riesgos aceptados y su monitoreo están en el ADR-013.
+
+Etiqueta de entrega: `v1.3-evaluacion`.
